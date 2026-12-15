@@ -199,3 +199,37 @@ button:hover {
     font-size: 16px;
     padding: 0;
 }
+
+#lista_bunnies {
+    max-width: 940px;
+    margin: 30px auto;
+}
+
+#lista_bunnies h2 {
+    font-family: "Fredoka", Arial, sans-serif;
+    color: #fdf6ec;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #dbe7ff;
+    color: #3d5a99;
+}
+
+th {
+    background-color: #f7a8c4;
+    color: white;
+}
+td button {
+    margin-top: 0;
+    padding: 6px 12px;
+}

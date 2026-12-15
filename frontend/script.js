@@ -1,3 +1,4 @@
+const API_URL = "https://redesigned-space-guide-gwqp5x7xgx9c9pjv-8080.app.github.dev/bunnies";
 const botaoCadastrar = document.getElementById("botaoCadastrar");
 
 function adicionarLinha(cartao, rotulo, valor) {
@@ -44,21 +45,37 @@ botaoCadastrar.addEventListener("click", async function () {
     mensagem.textContent = "Enviando cadastro...";
     mensagem.style.color = "#a9c4ff";
 
-    let numeroCarteirinha = "Indisponível";
+        let numeroCarteirinha;
 
     try {
-        const resposta = await fetch("https://jsonplaceholder.typicode.com/posts", {
+        const resposta = await fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ nome: nome, apelido: apelido, email: email, bias: bias })
+            body: JSON.stringify({
+                nome: nome,
+                apelido: apelido,
+                email: email,
+                bio: bio,
+                cor: cor,
+                bias: bias,
+                album: album,
+                musica: musica
+            })
         });
 
-        if (resposta.ok) {
-            const resultado = await resposta.json();
-            numeroCarteirinha = resultado.id;
+        if (!resposta.ok) {
+            mensagem.textContent = await resposta.text();
+            mensagem.style.color = "#f7a8c4";
+            return;
         }
+
+        const bunnySalva = await resposta.json();
+        numeroCarteirinha = bunnySalva.id;
+        listarBunnies();
     } catch (erro) {
-        console.log("Não foi possível enviar o cadastro.");
+        mensagem.textContent = "Nao foi possivel acessar o servidor.";
+        mensagem.style.color = "#f7a8c4";
+        return;
     }
 
     const cartao = document.getElementById("bunnie_club_card");
@@ -130,3 +147,74 @@ botaoCadastrar.addEventListener("click", async function () {
     fotoEsquerda.style.display = "block";
     fotoDireita.style.display = "block";
 });
+
+function criarCelula(texto) {
+    const td = document.createElement("td");
+    td.textContent = texto;
+    return td;
+}
+
+function criarBotaoRemover(id) {
+    const botao = document.createElement("button");
+    botao.textContent = "Remover";
+    botao.onclick = function () {
+        removerBunny(id);
+    };
+    return botao;
+}
+
+async function removerBunny(id) {
+    const mensagem = document.getElementById("mensagem");
+
+    try {
+        const resposta = await fetch(API_URL + "/" + id, {
+            method: "DELETE"
+        });
+
+        if (!resposta.ok) {
+            mensagem.textContent = "Bunny nao encontrada.";
+            mensagem.style.color = "#f7a8c4";
+        } else {
+            mensagem.textContent = "Bunny removida.";
+            mensagem.style.color = "#3d5a99";
+        }
+        listarBunnies();
+    } catch (erro) {
+        mensagem.textContent = "Nao foi possivel acessar o servidor.";
+        mensagem.style.color = "#f7a8c4";
+    }
+}
+
+function criarLinhaTabela(bunny) {
+    const tr = document.createElement("tr");
+    tr.appendChild(criarCelula("@" + bunny.apelido));
+    tr.appendChild(criarCelula(bunny.nome));
+    tr.appendChild(criarCelula(bunny.bias));
+    tr.appendChild(criarCelula(bunny.musica));
+        const tdAcoes = document.createElement("td");
+    tdAcoes.appendChild(criarBotaoRemover(bunny.id));
+    tr.appendChild(tdAcoes);
+    return tr;
+}
+
+function exibirBunnies(bunnies) {
+    const corpo = document.getElementById("corpo-tabela");
+    corpo.innerHTML = "";
+    bunnies.forEach(function (bunny) {
+        corpo.appendChild(criarLinhaTabela(bunny));
+    });
+}
+
+async function listarBunnies() {
+    try {
+        const resposta = await fetch(API_URL);
+        const bunnies = await resposta.json();
+        exibirBunnies(bunnies);
+    } catch (erro) {
+        const mensagem = document.getElementById("mensagem");
+        mensagem.textContent = "Nao foi possivel acessar o servidor.";
+        mensagem.style.color = "#f7a8c4";
+    }
+}
+
+listarBunnies();
