@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de bunnies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="pagina">
+    <header id="topo">
+    <h1>Cadastro de Bunnies</h1>
+    <p id="descricao">Página de cadastro para fãs do grupo NewJeans</p>
+    </header>
+
+<div id="conteudo">
+        <div id="cadastro">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome">
+
+        <label for="nome_de_usuario">Apelido de Bunny:</label>
+        <input type="text" id="nome_de_usuario">
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email">
+
+        <label for="bio">Bio:</label>
+        <input type="text" id="bio">
+
+        <label for="cor_bunnie">Escolha a cor do seu Bunnie:</label>
+        <select id="cor_bunnie">
+            <option value="" disabled selected hidden>Selecione</option>
+            <option value="Amarelo">Amarelo</option>
+            <option value="Rosa">Rosa</option>
+            <option value="Verde">Verde</option>
+            <option value="Branco">Branco</option>
+            <option value="Azul">Azul</option>
+        </select>
+
+        <label for="member">Integrante favorita (Bias):</label>
+        <select id="member">
+            <option value="" disabled selected hidden>Selecione</option>
+            <option value="Minji">Minji</option>
+            <option value="Hanni">Hanni</option>
+            <option value="Danielle">Danielle</option>
+            <option value="Haerin">Haerin</option>
+            <option value="Hyein">Hyein</option>
+        </select>
+
+        <label for="album">Álbum/EP favorito:</label>
+        <select id="album">
+            <option value="" disabled selected hidden>Selecione</option>
+            <option value="New Jeans">New Jeans (2022)</option>
+            <option value="Get Up">Get Up (2023)</option>
+            <option value="OMG">OMG (2023)</option>
+            <option value="How Sweet">How Sweet (2024)</option>
+            <option value="Supernatural">Supernatural (2024)</option>
+        </select>
+
+        <label for="musica">Música favorita:</label>
+        <select id="musica">
+            <option value="" disabled selected hidden>Selecione</option>
+            <option value="Attention">Attention</option>
+            <option value="Hype Boy">Hype Boy</option>
+            <option value="Cookie">Cookie</option>
+            <option value="Ditto">Ditto</option>
+            <option value="OMG">OMG</option>
+            <option value="Super Shy">Super Shy</option>
+            <option value="Cool With You">Cool With You</option>
+            <option value="How Sweet">How Sweet</option>
+            <option value="Supernatural">Supernatural</option>
+        </select>
+
+        <button id="botaoCadastrar">Cadastrar</button>
+        <p id="mensagem"></p>
+    </div>
+
+<div id="lado_imagem">
+    <img src="img/newjeans.jpg" alt="NewJeans">
+</div>
+</div>
+
+<div id="bunnie_club_card"></div>
+</div>
+
+<img id="bias_esquerda" class="foto_bias" alt="">
+<img id="bias_direita" class="foto_bias" alt="">
+
+</body>
+</html>
