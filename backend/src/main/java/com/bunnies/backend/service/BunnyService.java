@@ -15,7 +15,7 @@ public class BunnyService {
     }
 
     public List<Bunny> listar() {
-        return repository.listar();
+        return repository.findAll();
     }
 
     public Bunny cadastrar(Bunny bunny) {
@@ -37,13 +37,17 @@ public class BunnyService {
                 || estaVazio(bunny.getAlbum()) || estaVazio(bunny.getMusica())) {
             throw new IllegalArgumentException("Escolha uma opcao em todas as listas.");
         }
-        return repository.salvar(bunny);
+        bunny.setId(null);
+        return repository.save(bunny);
     }
 
     public boolean remover(Long id) {
-        return repository.remover(id);
+        if (!repository.existsById(id)) {
+            return false;
+        }
+        repository.deleteById(id);
+        return true;
     }
-
     private boolean estaVazio(String texto) {
         return texto == null || texto.isBlank();
     }
